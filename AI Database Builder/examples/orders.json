@@ -1,0 +1,72 @@
+[
+  {
+    "order_id": 5001,
+    "customer_id": 1001,
+    "order_date": "2023-11-01T10:30:00Z",
+    "total_amount": 125.50,
+    "status": "completed"
+  },
+  {
+    "order_id": 5002,
+    "customer_id": 1001,
+    "order_date": "2023-11-15T14:20:00Z",
+    "total_amount": 89.99,
+    "status": "completed"
+  },
+  {
+    "order_id": 5003,
+    "customer_id": 1002,
+    "order_date": "2023-11-02T09:15:00Z",
+    "total_amount": 250.00,
+    "status": "completed"
+  },
+  {
+    "order_id": 5004,
+    "customer_id": 1003,
+    "order_date": "2023-11-05T16:45:00Z",
+    "total_amount": 450.75,
+    "status": "shipped"
+  },
+  {
+    "order_id": 5005,
+    "customer_id": 1005,
+    "order_date": "2023-11-08T11:00:00Z",
+    "total_amount": 1200.00,
+    "status": "completed"
+  },
+  {
+    "order_id": 5006,
+    "customer_id": 1007,
+    "order_date": "2023-11-10T13:30:00Z",
+    "total_amount": 320.50,
+    "status": "processing"
+  },
+  {
+    "order_id": 5007,
+    "customer_id": 1010,
+    "order_date": "2023-11-12T15:00:00Z",
+    "total_amount": 890.25,
+    "status": "completed"
+  },
+  {
+    "order_id": 5008,
+    "customer_id": 1004,
+    "order_date": "2023-11-14T10:45:00Z",
+    "total_amount": 175.00,
+    "status": "cancelled"
+  },
+  {
+    "order_id": 5009,
+    "customer_id": 1008,
+    "order_date": "2023-11-16T12:20:00Z",
+    "total_amount": 560.00,
+    "status": "completed"
+  },
+  {
+    "order_id": 5010,
+    "customer_id": 1009,
+    "order_date": "2023-11-18T14:10:00Z",
+    "total_amount": 95.50,
+    "status": "shipped"
+  }
+]

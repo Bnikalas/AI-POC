@@ -1,0 +1,16 @@
+product_id,product_name,category,price,stock_quantity,is_active
+2001,Wireless Mouse,Electronics,29.99,150,true
+2002,USB-C Cable,Electronics,12.50,300,true
+2003,Laptop Stand,Accessories,45.00,75,true
+2004,Mechanical Keyboard,Electronics,89.99,50,true
+2005,Desk Lamp,Furniture,35.50,100,true
+2006,Notebook Set,Stationery,15.99,200,true
+2007,Ergonomic Chair,Furniture,299.00,25,true
+2008,Webcam HD,Electronics,79.99,60,true
+2009,Phone Holder,Accessories,18.75,180,true
+2010,Monitor 27inch,Electronics,349.99,30,true
+2011,Desk Organizer,Accessories,22.50,120,true
+2012,Wireless Charger,Electronics,39.99,90,true
+2013,Backpack,Accessories,65.00,45,false
+2014,Water Bottle,Accessories,19.99,250,true
+2015,Headphones,Electronics,129.99,40,true

@@ -1,0 +1,11 @@
+customer_id,email,first_name,last_name,registration_date,total_orders,lifetime_value
+1001,alice.johnson@example.com,Alice,Johnson,2023-01-15,12,1250.50
+1002,bob.smith@example.com,Bob,Smith,2023-02-20,8,890.25
+1003,carol.williams@example.com,Carol,Williams,2023-03-10,15,2100.75
+1004,david.brown@example.com,David,Brown,2023-04-05,5,450.00
+1005,emma.davis@example.com,Emma,Davis,2023-05-12,20,3200.00
+1006,frank.miller@example.com,Frank,Miller,2023-06-18,3,275.50
+1007,grace.wilson@example.com,Grace,Wilson,2023-07-22,18,2450.25
+1008,henry.moore@example.com,Henry,Moore,2023-08-30,10,1100.00
+1009,iris.taylor@example.com,Iris,Taylor,2023-09-14,7,680.75
+1010,jack.anderson@example.com,Jack,Anderson,2023-10-25,25,4500.00

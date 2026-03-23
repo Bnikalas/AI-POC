@@ -1,0 +1,40 @@
+{
+  "workflowId": "example-athena-workflow",
+  "targetEngine": "athena",
+  "createdAt": "2024-01-15T10:00:00Z",
+  "profiling": {
+    "enabled": true,
+    "detectPrimaryKeys": true,
+    "detectForeignKeys": true,
+    "calculateStatistics": true
+  },
+  "design": {
+    "enabled": true,
+    "normalizeSchema": true,
+    "enforceConstraints": false,
+    "useSnakeCase": true,
+    "avoidReservedWords": true
+  },
+  "generation": {
+    "enabled": true,
+    "generateDdl": true,
+    "generateLoadScripts": true,
+    "generateProcedures": false,
+    "generateViews": true,
+    "generateErd": true,
+    "includeIfNotExists": true
+  },
+  "apply": {
+    "enabled": false,
+    "executeDdl": false,
+    "executeLoadScripts": false,
+    "allowDestructive": false,
+    "haltOnError": true
+  },
+  "verification": {
+    "enabled": false,
+    "verifyTableDefinitions": true,
+    "verifyRowCounts": true,
+    "rowCountTolerancePercent": 1
+  }
+}

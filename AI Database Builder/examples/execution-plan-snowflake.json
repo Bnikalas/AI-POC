@@ -1,0 +1,40 @@
+{
+  "workflowId": "example-snowflake-workflow",
+  "targetEngine": "snowflake",
+  "createdAt": "2024-01-15T10:00:00Z",
+  "profiling": {
+    "enabled": true,
+    "detectPrimaryKeys": true,
+    "detectForeignKeys": true,
+    "calculateStatistics": true
+  },
+  "design": {
+    "enabled": true,
+    "normalizeSchema": true,
+    "enforceConstraints": false,
+    "useSnakeCase": true,
+    "avoidReservedWords": true
+  },
+  "generation": {
+    "enabled": true,
+    "generateDdl": true,
+    "generateLoadScripts": true,
+    "generateProcedures": true,
+    "generateViews": true,
+    "generateErd": true,
+    "includeIfNotExists": true
+  },
+  "apply": {
+    "enabled": true,
+    "executeDdl": true,
+    "executeLoadScripts": true,
+    "allowDestructive": false,
+    "haltOnError": true
+  },
+  "verification": {
+    "enabled": true,
+    "verifyTableDefinitions": true,
+    "verifyRowCounts": true,
+    "rowCountTolerancePercent": 1
+  }
+}

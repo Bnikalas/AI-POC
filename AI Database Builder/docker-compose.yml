@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  orchestrator:
+    build:
+      context: .
+      dockerfile: services/orchestrator/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - UPLOAD_DIR=/app/uploads
+      
+      # AWS Configuration
+      - AWS_REGION=${AWS_REGION}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      
+      # Athena Configuration
+      - ATHENA_DATABASE=${ATHENA_DATABASE}
+      - ATHENA_OUTPUT_LOCATION=${ATHENA_OUTPUT_LOCATION}
+      - ATHENA_WORKGROUP=${ATHENA_WORKGROUP:-primary}
+      - GLUE_CATALOG_ID=${GLUE_CATALOG_ID}
+      
+      # Snowflake Configuration
+      - SNOWFLAKE_ACCOUNT=${SNOWFLAKE_ACCOUNT}
+      - SNOWFLAKE_USER=${SNOWFLAKE_USER}
+      - SNOWFLAKE_PASSWORD=${SNOWFLAKE_PASSWORD}
+      - SNOWFLAKE_DATABASE=${SNOWFLAKE_DATABASE}
+      - SNOWFLAKE_SCHEMA=${SNOWFLAKE_SCHEMA:-PUBLIC}
+      - SNOWFLAKE_WAREHOUSE=${SNOWFLAKE_WAREHOUSE}
+      - SNOWFLAKE_ROLE=${SNOWFLAKE_ROLE:-ACCOUNTADMIN}
+      
+      # SQL Server Configuration
+      - SQLSERVER_HOST=${SQLSERVER_HOST}
+      - SQLSERVER_PORT=${SQLSERVER_PORT:-1433}
+      - SQLSERVER_DATABASE=${SQLSERVER_DATABASE}
+      - SQLSERVER_USER=${SQLSERVER_USER}
+      - SQLSERVER_PASSWORD=${SQLSERVER_PASSWORD}
+      - SQLSERVER_ENCRYPT=${SQLSERVER_ENCRYPT:-true}
+      - SQLSERVER_TRUST_SERVER_CERTIFICATE=${SQLSERVER_TRUST_SERVER_CERTIFICATE:-false}
+      
+      # AWS Secrets Manager
+      - USE_SECRETS_MANAGER=${USE_SECRETS_MANAGER:-false}
+      - ATHENA_SECRET_NAME=${ATHENA_SECRET_NAME}
+      - SNOWFLAKE_SECRET_NAME=${SNOWFLAKE_SECRET_NAME}
+      - SQLSERVER_SECRET_NAME=${SQLSERVER_SECRET_NAME}
+      
+      # Workflow Configuration
+      - ALLOW_DESTRUCTIVE_OPERATIONS=${ALLOW_DESTRUCTIVE_OPERATIONS:-false}
+      - VERIFICATION_ROW_COUNT_TOLERANCE_PERCENT=${VERIFICATION_ROW_COUNT_TOLERANCE_PERCENT:-1}
+      
+      # Logging
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - LOG_FORMAT=${LOG_FORMAT:-json}
+    volumes:
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3000"
+    environment:
+      - NEXT_PUBLIC_ORCHESTRATOR_URL=http://orchestrator:3001
+    depends_on:
+      - orchestrator
+    restart: unless-stopped
+
+  # Optional: SQL Server for local testing
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=AutoDB_Dev123!
+      - MSSQL_PID=Developer
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    restart: unless-stopped
+    profiles:
+      - with-sqlserver
+
+volumes:
+  sqlserver-data:

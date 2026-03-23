@@ -1,0 +1,32 @@
+{
+  "name": "@autodb/db-adapters",
+  "version": "1.0.0",
+  "description": "Database adapter services for Athena, Snowflake, and SQL Server",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@autodb/shared": "workspace:*",
+    "@aws-sdk/client-athena": "^3.515.0",
+    "@aws-sdk/client-glue": "^3.515.0",
+    "@aws-sdk/client-secrets-manager": "^3.515.0",
+    "snowflake-sdk": "^1.9.3",
+    "mssql": "^10.0.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.2",
+    "@types/node": "^20.11.16"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}
